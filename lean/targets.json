@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021124-1958-CarneroBravoHereditaryLexicographicProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be finite simple graphs, each with at least two vertices and each in $\\mathcal{SW}$. Is the lexicographic product $G\\circ H$ in $\\mathcal{W}$?\n\nEquivalently, for every $T\\subseteq V(G)\\times V(H)$, does the geometric realization of $I((G\\circ H)[T])$ have property $\\mathcal{P}$?",
+          "title": "Hereditary homotopy types for lexicographic graph products (Carnero Bravo, Question 22)",
+          "value": "The question asks for the original homotopy types of independence complexes across all induced subgraphs of the product. A description before suspension retains the distinction among their disjoint pieces."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是有限简单图，各有至少两个顶点，且都属于 $\\mathcal{SW}$。它们的字典序积 $G\\circ H$ 是否属于 $\\mathcal{W}$？\n\n等价地，对任意 $T\\subseteq V(G)\\times V(H)$，独立复形 $I((G\\circ H)[T])$ 的几何实现是否具有性质 $\\mathcal{P}$？",
+          "title": "图的字典序积的遗传同伦性质（Carnero Bravo 第 22 题）",
+          "value": "本题要求描述该图积的所有诱导子图的独立复形在悬挂前的同伦类型，从而保留各个不交部分的区别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrés Carnero Bravo"
+        ],
+        "locator": "§4, Question 22 and Theorem 21, printed and PDF p. 9.",
+        "path": "README.md",
+        "prior_credit": "Carnero Bravo’s Theorem 19 proves the unsuspended conclusion for an outer factor that is a tree or cycle. His Theorem 21 gives the homotopy type after suspension for the general hypotheses of Question 22.",
+        "revision": "9ea47b830a11bd65116b6fef40356e407aa7c36a",
+        "sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031"
+      },
+      "state": "preparing",
+      "target_digest": "1843dd77440034857d0960486135a37dc707440a011fef72763dc6cd8fb2c310"
+    }
+  }
 }
