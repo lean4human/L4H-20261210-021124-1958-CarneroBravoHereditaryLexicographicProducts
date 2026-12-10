@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be finite simple graphs, each with at least two vertices",
+      "id": "finite-simple-factors",
+      "lean_fragment": "∀ {V U : Type u} [Fintype V] [DecidableEq V] [Fintype U] [DecidableEq U]\n    (G : SimpleGraph V) (H : SimpleGraph U),\n    2 ≤ Fintype.card V → 2 ≤ Fintype.card U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $G\\circ H$ are pairs $(g,h)$. Two pairs $(g,h)$ and $(g',h')$ are adjacent when $g$ and $g'$ are adjacent in $G$, or when $g=g'$ and $h$ and $h'$ are adjacent in $H$.",
+      "id": "lexicographic-product",
+      "lean_fragment": "(G : SimpleGraph V) (H : SimpleGraph U) : SimpleGraph (V × U) where\n  Adj x y := G.Adj x.1 y.1 ∨ (x.1 = y.1 ∧ H.Adj x.2 y.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a simple graph $F$, the faces of its independence complex $I(F)$ are its independent vertex sets. Write $F[S]$ for the subgraph induced by $S\\subseteq V(F)$.",
+      "id": "independence-realization",
+      "lean_fragment": "{x : V → ℝ // ∃ s : Finset V, (s.Nonempty ∧ G.IsIndepSet (s : Set V)) ∧\n    x ∈ convexHull ℝ ((fun a : V => Pi.single a (1 : ℝ)) '' (s : Set V))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A space has $\\mathcal{SP}$ if it is contractible or homotopy equivalent to an ordinary wedge of spheres.",
+      "id": "sphere-wedge-property",
+      "lean_fragment": "ContractibleSpace X ∨ ∃ (J : Type v) (d : J → ℕ)\n    (q : ∀ j, CarneroBravoQuestion22.Sphere (d j)),\n    Nonempty (X ≃ₕ CarneroBravoQuestion22.Wedge q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has $\\mathcal{P}$ if it has $\\mathcal{SP}$ or is homotopy equivalent to a disjoint union of such wedges.",
+      "id": "disjoint-union-property",
+      "lean_fragment": "CarneroBravoQuestion22.SP.{u, w} X ∨ ∃ (A : Type v) (J : A → Type w)\n    (d : ∀ a, J a → ℕ) (q : ∀ a j, CarneroBravoQuestion22.Sphere (d a j)),\n    Nonempty (X ≃ₕ (Σ a : A, CarneroBravoQuestion22.Wedge (q a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the vertexless convention made explicit in Lean, $\\mathcal{SW}$ requires $\\mathcal{SP}$ for the realizations of the independence complexes of all nonempty induced subgraphs.",
+      "id": "hereditary-factor-hypotheses",
+      "lean_fragment": "∀ S : Set V, S.Nonempty →\n    CarneroBravoQuestion22.SP.{u, v} (CarneroBravoQuestion22.IndependenceSpace (G.induce S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class $\\mathcal{W}$ requires $\\mathcal{P}$ for those of all induced subgraphs, including the vertexless subgraph, whose realization is empty.",
+      "id": "hereditary-product-conclusion",
+      "lean_fragment": "∀ S : Set V,\n    CarneroBravoQuestion22.P.{u, v, w} (CarneroBravoQuestion22.IndependenceSpace (G.induce S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every $T\\subseteq V(G)\\times V(H)$, does the geometric realization of $I((G\\circ H)[T])$ have property $\\mathcal{P}$?",
+      "id": "question-direction",
+      "lean_fragment": "CarneroBravoQuestion22.SW.{u, v} G → CarneroBravoQuestion22.SW.{u, w} H →\n    CarneroBravoQuestion22.W.{u, 0, 0} (CarneroBravoQuestion22.lexicographicProduct G H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ea47b830a11bd65116b6fef40356e407aa7c36a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the hereditary statement for every induced vertex subset of the ordered product of two finite simple graphs, with both order bounds and both hereditary sphere-wedge hypotheses made explicit.",
+      "credit": "Andrés Carnero Bravo posed Question 22 in arXiv:2505.06457v2, §4, p. 9. His Theorem 19 treats trees and cycles as outer factors, and Theorem 21 treats suspensions under the question’s hypotheses. The pinned TrureTuring declaration supplies the affirmative formal proof.",
+      "motivation": "Theorem 21 describes suspensions of independence realizations of induced subgraphs of a lexicographic product. Question 22 asks for the homotopy-type alternatives for those realizations themselves, retaining their disjoint pieces.",
+      "statement": "Let $G$ and $H$ be finite simple graphs, each with at least two vertices and each in $\\mathcal{SW}$. Is the lexicographic product $G\\circ H$ in $\\mathcal{W}$?\n\nEquivalently, for every $T\\subseteq V(G)\\times V(H)$, does the geometric realization of $I((G\\circ H)[T])$ have property $\\mathcal{P}$?",
+      "title": "Hereditary homotopy types for lexicographic graph products (Carnero Bravo, Question 22)"
+    },
+    "zh": {
+      "contribution": "形式化目标保留两个有限简单图各自的图阶下界和遗传球面楔假设，并量化积顶点集的所有诱导子集。",
+      "credit": "Andrés Carnero Bravo 在 arXiv:2505.06457v2 第 4 节第 9 页提出第 22 题，并证明定理 19 与定理 21。固定的 TrureTuring 声明给出后来独立归功的肯定形式解答。",
+      "motivation": "定理 21 描述字典序积的诱导子图的独立复形在悬挂后的同伦类型。第 22 题直接询问这些独立复形的原有同伦类型，因而保留不交部分的信息。",
+      "statement": "设 $G$ 和 $H$ 是有限简单图，各有至少两个顶点，且都属于 $\\mathcal{SW}$。它们的字典序积 $G\\circ H$ 是否属于 $\\mathcal{W}$？\n\n等价地，对任意 $T\\subseteq V(G)\\times V(H)$，独立复形 $I((G\\circ H)[T])$ 的几何实现是否具有性质 $\\mathcal{P}$？",
+      "title": "图的字典序积的遗传同伦性质（Carnero Bravo 第 22 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021124-1958-CarneroBravoHereditaryLexicographicProducts",
+  "review_scope": {
+    "boundary_cases": "The explicit convention uses nonempty induced vertex sets for SW and includes the empty induced vertex set in W. Its realization is modeled by an empty disjoint union. Empty wedges are points and zero-spheres are allowed.",
+    "correspondence": {
+      "conclusion": "The lexicographic product belongs to W, so the actual geometric realization of the independence complex of each induced subgraph satisfies P.",
+      "correspondence": "The Lean target expresses the positive direction of the question and expands the same hereditary quantifier and homotopy-type alternatives.",
+      "definitions": "Section 2 fixes lexicographic adjacency, independent faces and both hereditary classes. The Lean realization uses the union of the coordinate simplices of independent faces.",
+      "hypotheses": "The two factors are finite simple graphs in SW, each with at least two vertices, with graph order measured independently on each vertex type.",
+      "reviewer": "site-review-mNe5-4b95XSyYmg9suYCUC1PxIBSVpbWMbFyP9hFeRY",
+      "scope": "The theorem concerns Question 22 for the ordered pair of factors and every induced subset. Theorem 19 addresses tree or cycle outer factors and Theorem 21 treats the suspended realizations.",
+      "source_statement": "Question 22 on p. 9 asks whether the lexicographic product belongs to W under the hypotheses of Theorem 21."
+    },
+    "dependencies": "The target uses Mathlib for simple graphs, independent sets, the convex-hull realization, Euclidean spheres, quotients and homotopy. The separately pinned TrureTuring declaration is the citation for the candidate proof.",
+    "domains": "The vertex types are arbitrary finite types with decidable equality. The induced vertex sets are subsets of the full Cartesian vertex set and the sphere dimensions are nonnegative integers.",
+    "nonvacuity": "Both factors can be two-vertex complete graphs. Every nonempty induced graph of such a factor has independence realization a point or a zero-sphere, so the premises are inhabited at the order bound.",
+    "preparer": "site-publication-9ea47b830a11bd65116b6fef40356e407aa7c36a",
+    "reviewer": "site-review-mNe5-4b95XSyYmg9suYCUC1PxIBSVpbWMbFyP9hFeRY",
+    "source_sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031",
+    "target_digest": "1843dd77440034857d0960486135a37dc707440a011fef72763dc6cd8fb2c310"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés Carnero Bravo"
+    ],
+    "locator": "§4, Question 22 and Theorem 21, printed and PDF p. 9.",
+    "path": "README.md",
+    "prior_credit": "Carnero Bravo’s Theorem 19 proves the unsuspended conclusion for an outer factor that is a tree or cycle. His Theorem 21 gives the homotopy type after suspension for the general hypotheses of Question 22.",
+    "revision": "9ea47b830a11bd65116b6fef40356e407aa7c36a",
+    "sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031"
+  },
+  "source_digest": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031",
+  "sources": {
+    "README.md": {
+      "sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Topology.Homeomorph.Quotient\nimport Mathlib.Topology.Homotopy.Contractible\n\nopen Set Topology\nopen scoped ContinuousMap\n\nuniverse u v w\n\n/-- The union of the coordinate simplices of the nonempty independent faces. -/\nabbrev CarneroBravoQuestion22.IndependenceSpace {V : Type u} [DecidableEq V]\n    (G : SimpleGraph V) :=\n  {x : V → ℝ // ∃ s : Finset V, (s.Nonempty ∧ G.IsIndepSet (s : Set V)) ∧\n    x ∈ convexHull ℝ ((fun a : V => Pi.single a (1 : ℝ)) '' (s : Set V))}\n\n/-- The unit sphere of dimension `d`, with its Euclidean subspace topology. -/\nabbrev CarneroBravoQuestion22.Sphere (d : ℕ) :=\n  Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1\n\ndef CarneroBravoQuestion22.collapseSetoid {X : Type u} (C : Set X) : Setoid X where\n  r x y := x = y ∨ (x ∈ C ∧ y ∈ C)\n  iseqv := ⟨fun _ => Or.inl rfl,\n    by\n      rintro x y (h | ⟨hx, hy⟩)\n      · exact Or.inl h.symm\n      · exact Or.inr ⟨hy, hx⟩,\n    by\n      rintro x y z (rfl | ⟨hx, hy⟩) hz\n      · exact hz\n      · rcases hz with rfl | ⟨_, hz⟩\n        · exact Or.inr ⟨hx, hy⟩\n        · exact Or.inr ⟨hx, hz⟩⟩\n\n/-- Identify all the chosen basepoints with a single distinguished point. -/\nabbrev CarneroBravoQuestion22.Wedge {J : Type u} {Z : J → Type v} (b : ∀ j, Z j) :=\n  Quotient (CarneroBravoQuestion22.collapseSetoid\n    ({x | x = Sum.inl () ∨ ∃ j, x = Sum.inr ⟨j, b j⟩} : Set (Unit ⊕ (Σ j, Z j))))\n\ndef CarneroBravoQuestion22.SP (X : Type u) [TopologicalSpace X] : Prop :=\n  ContractibleSpace X ∨ ∃ (J : Type v) (d : J → ℕ)\n    (q : ∀ j, CarneroBravoQuestion22.Sphere (d j)),\n    Nonempty (X ≃ₕ CarneroBravoQuestion22.Wedge q)\n\ndef CarneroBravoQuestion22.P (X : Type u) [TopologicalSpace X] : Prop :=\n  CarneroBravoQuestion22.SP.{u, w} X ∨ ∃ (A : Type v) (J : A → Type w)\n    (d : ∀ a, J a → ℕ) (q : ∀ a j, CarneroBravoQuestion22.Sphere (d a j)),\n    Nonempty (X ≃ₕ (Σ a : A, CarneroBravoQuestion22.Wedge (q a)))\n\ndef CarneroBravoQuestion22.SW {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ S : Set V, S.Nonempty →\n    CarneroBravoQuestion22.SP.{u, v} (CarneroBravoQuestion22.IndependenceSpace (G.induce S))\n\ndef CarneroBravoQuestion22.W {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ S : Set V,\n    CarneroBravoQuestion22.P.{u, v, w} (CarneroBravoQuestion22.IndependenceSpace (G.induce S))\n\ndef CarneroBravoQuestion22.lexicographicProduct {V U : Type u}\n    (G : SimpleGraph V) (H : SimpleGraph U) : SimpleGraph (V × U) where\n  Adj x y := G.Adj x.1 y.1 ∨ (x.1 = y.1 ∧ H.Adj x.2 y.2)\n  symm := ⟨fun _ _ h => h.elim (fun h => Or.inl h.symm)\n    (fun h => Or.inr ⟨h.1.symm, h.2.symm⟩)⟩\n  loopless := ⟨fun x h => h.elim (G.loopless.irrefl x.1) (fun h => H.loopless.irrefl x.2 h.2)⟩\n\n/-- Carnero Bravo, arXiv:2505.06457v2, Question 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V U : Type u} [Fintype V] [DecidableEq V] [Fintype U] [DecidableEq U]\n    (G : SimpleGraph V) (H : SimpleGraph U),\n    2 ≤ Fintype.card V → 2 ≤ Fintype.card U →\n    CarneroBravoQuestion22.SW.{u, v} G → CarneroBravoQuestion22.SW.{u, w} H →\n    CarneroBravoQuestion22.W.{u, 0, 0} (CarneroBravoQuestion22.lexicographicProduct G H)\n",
+    "state": "preparing",
+    "target_digest": "1843dd77440034857d0960486135a37dc707440a011fef72763dc6cd8fb2c310"
+  },
+  "target_id": "proposition"
+}
