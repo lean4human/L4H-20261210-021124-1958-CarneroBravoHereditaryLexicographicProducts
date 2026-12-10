@@ -24,6 +24,30 @@
           "value": "本题要求描述该图积的所有诱导子图的独立复形在悬挂前的同伦类型，从而保留各个不交部分的区别。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit convention uses nonempty induced vertex sets for SW and includes the empty induced vertex set in W. Its realization is modeled by an empty disjoint union. Empty wedges are points and zero-spheres are allowed.",
+        "correspondence": {
+          "conclusion": "The lexicographic product belongs to W, so the actual geometric realization of the independence complex of each induced subgraph satisfies P.",
+          "correspondence": "The Lean target expresses the positive direction of the question and expands the same hereditary quantifier and homotopy-type alternatives.",
+          "definitions": "Section 2 fixes lexicographic adjacency, independent faces and both hereditary classes. The Lean realization uses the union of the coordinate simplices of independent faces.",
+          "hypotheses": "The two factors are finite simple graphs in SW, each with at least two vertices, with graph order measured independently on each vertex type.",
+          "reviewer": "site-review-mNe5-4b95XSyYmg9suYCUC1PxIBSVpbWMbFyP9hFeRY",
+          "scope": "The theorem concerns Question 22 for the ordered pair of factors and every induced subset. Theorem 19 addresses tree or cycle outer factors and Theorem 21 treats the suspended realizations.",
+          "source_statement": "Question 22 on p. 9 asks whether the lexicographic product belongs to W under the hypotheses of Theorem 21."
+        },
+        "dependencies": "The target uses Mathlib for simple graphs, independent sets, the convex-hull realization, Euclidean spheres, quotients and homotopy. The separately pinned TrureTuring declaration is the citation for the candidate proof.",
+        "domains": "The vertex types are arbitrary finite types with decidable equality. The induced vertex sets are subsets of the full Cartesian vertex set and the sphere dimensions are nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "b20f12e2163bb73ed8b606b38be00e5607d449561fa09c786ad1155f37e539e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b5d243cb69c3fb2470ff985e1aeb4f0d21da53458379c0f51fab284041dced5"
+        },
+        "nonvacuity": "Both factors can be two-vertex complete graphs. Every nonempty induced graph of such a factor has independence realization a point or a zero-sphere, so the premises are inhabited at the order bound.",
+        "preparer": "site-publication-9ea47b830a11bd65116b6fef40356e407aa7c36a",
+        "reviewer": "site-review-mNe5-4b95XSyYmg9suYCUC1PxIBSVpbWMbFyP9hFeRY",
+        "source_sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031",
+        "target_digest": "1843dd77440034857d0960486135a37dc707440a011fef72763dc6cd8fb2c310"
+      },
       "source": {
         "authors": [
           "Andrés Carnero Bravo"
@@ -34,7 +58,7 @@
         "revision": "9ea47b830a11bd65116b6fef40356e407aa7c36a",
         "sha256": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1843dd77440034857d0960486135a37dc707440a011fef72763dc6cd8fb2c310"
     }
   }

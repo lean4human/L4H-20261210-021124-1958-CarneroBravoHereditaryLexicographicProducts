@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each graph may have exactly two vertices. The lower bounds exclude graphs of order zero or one as factors.",
+      "clause": "finite-simple-factors",
+      "conclusion": "Both graph orders are premises of the positive implication whose conclusion is W of the lexicographic product.",
+      "definitions": "Graph order is the cardinality of the vertex type, and SimpleGraph represents undirected loopless adjacency.",
+      "dependencies": "Fintype supplies the finite vertex enumeration and DecidableEq supports the coordinate realization. Every finite vertex set admits these structures.",
+      "hypotheses": "Theorem 21 supplies a separate lower bound of two vertices on each factor, represented by two implications.",
+      "nonvacuity": "The complete graph on two vertices has a one-point independence realization on each singleton and a zero-sphere realization on both vertices.",
+      "quantifiers": "The proposition ranges over every pair of finite vertex types and all simple graphs on the two types.",
+      "scope_and_credit": "Section 2 gives the simple graph convention and graph order. Section 4, Question 22 inherits both factor bounds from Carnero Bravo’s Theorem 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal first coordinates the cross-fiber disjunct is false by looplessness. Identical pairs are therefore nonadjacent.",
+      "clause": "lexicographic-product",
+      "conclusion": "The graph passed to W is exactly the product with G as the outer factor and H as the inner factor.",
+      "definitions": "The outer graph controls all cross-fiber edges. Within a fiber the inner graph controls adjacency.",
+      "dependencies": "The symmetry and looplessness witnesses use the SimpleGraph axioms for G and H and equality of the outer coordinates.",
+      "hypotheses": "The product is defined for every pair of simple graphs, with the order and SW premises imposed by the final proposition.",
+      "nonvacuity": "An edge in G gives an edge between every pair of vertices over its endpoints, even when their H coordinates are equal.",
+      "quantifiers": "The adjacency rule applies to each pair of vertices of the ordinary product vertex type V × U.",
+      "scope_and_credit": "The adjacency disjunction is the edge-set definition in §2, p. 2 and the copy construction in §4, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The abstract empty face contributes zero realization points. A vertexless induced graph has an empty realization, and a singleton has a point.",
+      "clause": "independence-realization",
+      "conclusion": "Taking IndependenceSpace after G.induce S realizes the independence complex of the actual induced graph.",
+      "definitions": "Each abstract independent face contributes the convex hull of its standard coordinate vectors, with the subspace topology on the resulting union.",
+      "dependencies": "The target uses the standard coordinate convex-hull realization and Mathlib’s SimpleGraph.IsIndepSet and SimpleGraph.induce.",
+      "hypotheses": "All graphs tested in the hereditary predicates come from finite simple graphs and use the induced adjacency on the subtype of selected vertices.",
+      "nonvacuity": "Every vertex of a simple graph is an independent singleton and gives a coordinate point in its realization.",
+      "quantifiers": "A realization point belongs to the coordinate simplex of some nonempty finite independent vertex set.",
+      "scope_and_credit": "The independent faces and identification with geometric realization are stated in Carnero Bravo’s §2, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is permitted. The distinguished point makes the empty wedge a point, while a wedge of zero-spheres can be disconnected.",
+      "clause": "sphere-wedge-property",
+      "conclusion": "The two alternatives are contractibility and homotopy equivalence to one ordinary wedge of spheres.",
+      "definitions": "The sphere is the Euclidean unit sphere in dimension d + 1. The quotient identifies the chosen basepoints with one distinguished point.",
+      "dependencies": "ContractibleSpace and the homotopy-equivalence type express the two alternatives using the topologies of the subtype and the wedge quotient.",
+      "hypotheses": "SP is a condition on the independence realization itself under the SW hypothesis on each factor.",
+      "nonvacuity": "The contractible singleton realization gives SP, and the two-point realization of the independence complex of the two-vertex complete graph gives the sphere alternative.",
+      "quantifiers": "The wedge alternative existentially chooses its index type, a nonnegative sphere dimension for each index and corresponding basepoints.",
+      "scope_and_credit": "Carnero Bravo defines SP in §2, p. 3 and uses zero-dimensional spheres in Theorem 6 and §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the outer index type to be empty gives the empty space. Taking an inner index type to be empty gives a point summand.",
+      "clause": "disjoint-union-property",
+      "conclusion": "The disjunction gives every alternative in the paper’s P definition, including the disjoint union of wedges.",
+      "definitions": "The dependent sum has the disjoint union topology, so basepoints are identified inside each wedge and distinct summands remain separate.",
+      "dependencies": "The dependent sum of the wedge quotients supplies the comparison space for the homotopy equivalence in the second alternative.",
+      "hypotheses": "The predicate is applied to the geometric realizations of induced subgraphs of the product.",
+      "nonvacuity": "A point satisfies the SP alternative, and an empty realization satisfies P via the empty outer disjoint union.",
+      "quantifiers": "The witness chooses an outer index type, a wedge index type for each outer index and the associated sphere dimensions and basepoints.",
+      "scope_and_credit": "Section 2, p. 3 defines P. The frozen manuscript and Lean make the empty disjoint union convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s examples of paths and complete graphs support the explicit vertexless convention. An empty realization has no map from a point or a wedge basepoint.",
+      "clause": "hereditary-factor-hypotheses",
+      "conclusion": "These two hereditary properties are premises for W of the lexicographic product, as in the question’s reference to Theorem 21.",
+      "definitions": "SW applies SP to the realization of the independence complex of each graph obtained by restricting to an induced vertex set.",
+      "dependencies": "The guard is Set.Nonempty and applies before the induced graph is realized. SP uses the actual unsuspended realization.",
+      "hypotheses": "The final proposition requires SW separately for both G and H, with the same nonempty-set guard on each factor.",
+      "nonvacuity": "The complete graph on two vertices satisfies SW because its nonempty induced subgraphs have realizations a point or a zero-sphere.",
+      "quantifiers": "Each factor is required to satisfy SP on every one of its nonempty induced vertex sets, including its full vertex set.",
+      "scope_and_credit": "Carnero Bravo defines SW in §2, pp. 3–4. The explicit nonempty induced set convention agrees with the archived formal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertexless induced graph has empty realization and its P witness is the empty outer disjoint union.",
+      "clause": "hereditary-product-conclusion",
+      "conclusion": "Each selected induced graph has an unsuspended independence realization satisfying P.",
+      "definitions": "The induced graph retains exactly the lexicographic edges whose endpoints belong to the selected subset.",
+      "dependencies": "W uses SimpleGraph.induce, the coordinate independence realization and the space predicate P from the target.",
+      "hypotheses": "Membership in W follows under the two order bounds and the two SW assumptions on the factors.",
+      "nonvacuity": "The full product and singleton subsets are included, and subsets may select different inner vertices over different outer vertices.",
+      "quantifiers": "W ranges over every subset of the product vertex set, including nonrectangular subsets and the empty subset.",
+      "scope_and_credit": "Section 2, p. 3 defines W and Question 22, §4, p. 9 asks for product membership. Theorem 21 addresses the suspension of the same realizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty induced subset and the whole product are included, while the factor graphs obey their distinct order bounds.",
+      "clause": "question-direction",
+      "conclusion": "The target states the affirmative proposition that Question 22 asks about, with P on the unsuspended induced independence realizations.",
+      "definitions": "Expanding W gives exactly the manuscript’s equivalent P formulation, with T selecting vertices of the lexicographic product.",
+      "dependencies": "The goal is an implication in Prop whose consequent reduces to the hereditary W definition. Its conclusion uses small sphere and coproduct index types as in the fixed declaration.",
+      "hypotheses": "The two hereditary SP hypotheses and both preceding graph order bounds are those inherited from Theorem 21.",
+      "nonvacuity": "Taking each factor to be the two-vertex complete graph gives a case meeting the quantified assumptions and produces the four-vertex complete graph.",
+      "quantifiers": "After universally choosing the ordered factors, the consequent applies to all induced vertex subsets T of the product.",
+      "scope_and_credit": "Carnero Bravo posed the open question in arXiv:2505.06457v2, §4, p. 9. TrureTuring’s pinned result is credited separately for the affirmative Lean solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b5d243cb69c3fb2470ff985e1aeb4f0d21da53458379c0f51fab284041dced5",
+  "repository": "lean4human/L4H-20261210-021124-1958-CarneroBravoHereditaryLexicographicProducts",
+  "reviewer_operation": "site-review-mNe5-4b95XSyYmg9suYCUC1PxIBSVpbWMbFyP9hFeRY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript retains the finite simple graph convention from §2, the two order bounds and two SW premises of Theorem 21, and the full W question in §4, Question 22. The lexicographic adjacency, induced-set quantifier and independence realization agree with the paper’s definitions. The source examples support the explicit nonempty input convention, and the empty induced output is accounted for by the empty disjoint union. The other questions concern categorical or strong products and have their own coordinates.",
+  "source_digest": "9e3a06ba24e1f01533130b07aa548cf7bf802ba6453999ed07cf3fd2b3d02031",
+  "target_id": "proposition"
+}
